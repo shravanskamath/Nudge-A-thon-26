@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nudge-A-Thon '26 · India Behavioural Economics & Sciences Fest</title>
+<meta name="description" content="Nudge-A-Thon '26 at IISc Bengaluru: a 2-day behavioural science sprint on real sustainability problems, followed by 3 months of real-world testing. Official certificate verification.">
+<meta name="theme-color" content="#fbf7d2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/* =====================================================================
+   TOKENS
+   ===================================================================== */
+:root{
+  --cream:#fbf7d2; --cream-2:#f6efbd; --paper:#fffdf2;
+  --ink:#2b2b2b; --ink-2:#4b4b46; --muted:#857f62;
+  --sun:#f3d21c; --sun-2:#f8e477; --line:rgba(43,43,43,.10);
+  --ok:#3d6b2f; --ok-bg:#e7f0d6; --gold:#6f5200; --gold-bg:#ffe78a; --silver:#4d4d4d; --silver-bg:#ecebdf;
+  --r-lg:28px; --r-md:20px; --r-sm:14px;
+  --space:clamp(88px,12vw,160px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* grain over everything, like the poster */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.wrap{position:relative;z-index:2;width:min(1200px,100% - 48px);margin-inline:auto}
+section,header,footer{position:relative;overflow-x:clip}
+.sec{padding-block:var(--space)}
+
+/* soft sun orbs: pure gradients (no blur filter) so they animate smoothly on phones */
+.orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+.orb.sun{background:radial-gradient(circle at 46% 46%,#f6d915 0%,#f3d21c 30%,rgba(243,210,28,.55) 52%,rgba(243,210,28,.18) 64%,rgba(243,210,28,0) 72%)}
+.orb.soft{background:radial-gradient(circle,rgba(243,210,28,.65) 0%,rgba(243,210,28,.25) 40%,rgba(243,210,28,0) 68%)}
+.orb.prism{background:radial-gradient(circle at 35% 40%,rgba(255,150,120,.38) 0%,rgba(130,205,225,.30) 38%,rgba(243,210,28,0) 66%)}
+.drift-a{animation:driftA 18s var(--ease-io) infinite alternate}
+.drift-b{animation:driftB 22s var(--ease-io) infinite alternate}
+@keyframes driftA{to{translate:-40px 30px;scale:1.08}}
+@keyframes driftB{to{translate:36px -28px;scale:.94}}
+
+.arrow-ic{display:inline-block;width:1em;height:1em;flex:none}
+.arrow-ic path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:square}
+
+/* =====================================================================
+   BUTTONS
+   ===================================================================== */
+.btn{--bg:var(--ink);--fg:var(--cream);--fill:var(--sun);--fill-fg:var(--ink);
+  position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:14px;
+  padding:8px 8px 8px 26px;min-height:56px;border-radius:999px;border:1.5px solid var(--ink);
+  background:var(--bg);color:var(--fg);font:500 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;
+  transition:color .45s var(--ease),transform .2s var(--ease),box-shadow .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);border-radius:inherit;
+  transform:translateY(102%);transition:transform .5s var(--ease)}
+.btn .bi{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--fg);color:var(--bg);
+  transition:transform .5s var(--ease),background .45s var(--ease),color .45s var(--ease)}
+.btn .bi .arrow-ic{width:15px;height:15px}
+.btn:hover{color:var(--fill-fg);box-shadow:0 14px 30px -14px rgba(120,95,0,.55)}
+.btn:hover::before{transform:none}
+.btn:hover .bi{transform:rotate(45deg);background:var(--ink);color:var(--sun)}
+.btn:active{transform:scale(.97)}
+.btn.light{--bg:transparent;--fg:var(--ink);--fill:var(--ink);--fill-fg:var(--cream)}
+.btn.light .bi{background:var(--ink);color:var(--cream)}
+.btn.light:hover .bi{background:var(--sun);color:var(--ink)}
+.btn.sm{min-height:44px;padding:5px 5px 5px 18px;font-size:14px;gap:10px}
+.btn.sm .bi{width:32px;height:32px}
+.btn.plain{padding:0 24px}
+
+/* =====================================================================
+   NAV + PROGRESS
+   ===================================================================== */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sun);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:70;transition:background .4s,box-shadow .4s,padding .4s}
+nav.top .bar{display:flex;align-items:center;gap:18px;height:76px;transition:height .4s var(--ease)}
+nav.top.scrolled{background:rgba(251,247,210,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+nav.top.scrolled .bar{height:62px}
+.brand{font-weight:600;font-size:18px;letter-spacing:.02em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(243,210,28,.35);animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 8px rgba(243,210,28,0)}}
+.brand span{font-weight:300}
+.links{display:flex;align-items:center;gap:2px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.links a.l{position:relative;display:block;padding:10px 14px;font-size:14.5px;color:var(--ink-2);text-decoration:none;border-radius:999px;transition:color .3s}
+.links a.l::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.links a.l:hover,.links a.l.on{color:var(--ink)}
+.links a.l:hover::after,.links a.l.on::after{transform:scaleX(1);transform-origin:left}
+.links li.cta{margin-left:10px}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;cursor:pointer;position:relative}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:27px}
+nav.top.open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+nav.top.open .burger span:nth-child(2){opacity:0}
+nav.top.open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero{min-height:100svh;display:flex;align-items:center;padding:130px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.title{margin:0;font-weight:400;line-height:.9;letter-spacing:-.035em;font-size:clamp(60px,10.2vw,150px);white-space:nowrap}
+.title .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.title .ch{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+.fest{margin:30px 0 0;font-weight:300;font-size:clamp(20px,2.3vw,30px);line-height:1.3;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;background:rgba(255,253,242,.6);border:1px solid var(--line);font-size:14.5px}
+.chip b{font-weight:600}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero-art{position:relative;aspect-ratio:1/1;max-height:560px}
+.hero-art .orb.sun{inset:-6%}
+.hero-art .orb.prism{width:62%;height:62%;left:-14%;top:22%}
+/* arrow drawn into the title, same weight as the letters */
+.title .t-arrow{display:inline-block;width:.62em;height:.62em;margin-left:.1em;vertical-align:.06em;overflow:visible}
+.title .t-arrow path{fill:none;stroke:currentColor;stroke-width:11.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw .9s var(--ease) forwards}
+.title .t-arrow path:nth-child(1){animation-delay:.75s}
+.title .t-arrow path:nth-child(2){animation-delay:1.05s}
+.title .t-arrow{animation:float 4.5s var(--ease-io) 2.2s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes float{50%{translate:.04em -.04em}}
+.hero-art .iisc{position:absolute;right:2%;bottom:6%;z-index:2;text-align:right}
+.hero-art .iisc strong{display:block;font-size:clamp(28px,3vw,40px);font-weight:600;letter-spacing:.01em}
+.hero-art .iisc span{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed rgba(43,43,43,.25);animation:spin 60s linear infinite;z-index:1}
+@keyframes spin{to{rotate:360deg}}
+.scroll-cue{position:absolute;left:50%;bottom:26px;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.scroll-cue i{width:1.5px;height:40px;background:linear-gradient(var(--ink),transparent);transform-origin:top;animation:cue 2s var(--ease-io) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fade-in{opacity:0;animation:fade 1s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* =====================================================================
+   MARQUEE
+   ===================================================================== */
+.marquee{border-block:1px solid var(--line);background:var(--ink);color:var(--cream);overflow:hidden;padding:20px 0;transform:rotate(-1.2deg) scale(1.02);margin:0 0 -10px}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{display:flex;align-items:center;gap:28px;padding-right:28px;font-size:clamp(20px,2.4vw,30px);font-weight:300;white-space:nowrap}
+.marquee span b{font-weight:500;color:var(--sun)}
+.marquee .arrow-ic{color:var(--sun);width:.8em;height:.8em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   SECTION HEADINGS
+   ===================================================================== */
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.kicker b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;font-weight:500;letter-spacing:0;font-size:11.5px}
+.h2{margin:0;font-weight:400;letter-spacing:-.03em;line-height:1.02;font-size:clamp(40px,5.6vw,76px);max-width:16ch}
+.h2 .arrow-ic{width:.58em;height:.58em;vertical-align:.04em;margin-left:.1em}
+.h2 em{font-style:normal;background:linear-gradient(transparent 62%,var(--sun-2) 62%);padding:0 .06em}
+.lede{margin:26px 0 0;font-weight:300;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:var(--ink-2);max-width:62ch}
+.head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 60px;margin-bottom:clamp(48px,6vw,80px)}
+
+/* reveal system */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.rv-mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv-mask.in{clip-path:inset(0 0 0 0)}
+
+/* =====================================================================
+   ABOUT + STATS
+   ===================================================================== */
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,110px);align-items:start}
+.about .copy p:not(.kicker){font-weight:300;font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--ink-2);margin:26px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:rgba(255,253,242,.62);border:1px solid var(--line);border-radius:var(--r-md);padding:28px 26px 26px;transition:transform .6s var(--ease),background .4s}
+.stat:hover{transform:translateY(-6px);background:var(--paper)}
+.stat .v{display:block;font-size:clamp(46px,5vw,68px);font-weight:400;letter-spacing:-.04em;line-height:1}
+.stat .v small{font-size:.42em;letter-spacing:0;margin-left:4px;font-weight:400}
+.stat .k{display:block;margin-top:12px;font-size:15px;color:var(--ink-2);line-height:1.4}
+.stat.hl{background:var(--sun);border-color:transparent}
+.stat.hl:hover{background:var(--sun-2)}
+
+/* =====================================================================
+   HOW IT WORKS (3 phases)
+   ===================================================================== */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:ph}
+.phase{position:relative;padding:34px 30px 32px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line);overflow:hidden;min-height:320px;display:flex;flex-direction:column;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.phase::before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(243,210,28,.55),rgba(243,210,28,0) 68%);transition:transform .9s var(--ease)}
+.phase:hover{transform:translateY(-8px);box-shadow:0 30px 60px -34px rgba(110,90,0,.5)}
+.phase:hover::before{transform:scale(1.5)}
+.phase .when{position:relative;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.phase h3{position:relative;margin:auto 0 0;font-size:clamp(34px,3.4vw,46px);font-weight:400;letter-spacing:-.03em}
+.phase p{position:relative;margin:12px 0 0;font-weight:300;font-size:16.5px;line-height:1.55;color:var(--ink-2);min-height:6.2em}
+.phase .no{position:absolute;right:26px;top:18px;font-size:64px;font-weight:600;letter-spacing:-.05em;color:rgba(43,43,43,.06);line-height:1}
+
+/* =====================================================================
+   EXPECT
+   ===================================================================== */
+.expect{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.xp{position:relative;isolation:isolate;overflow:hidden;padding:26px 24px 28px;border-radius:var(--r-md);background:rgba(255,253,242,.55);border:1px solid var(--line);min-height:210px;display:flex;flex-direction:column;transition:transform .5s var(--ease),color .4s}
+.xp::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);clip-path:circle(0% at 100% 0%);transition:clip-path .7s var(--ease)}
+.xp:hover{transform:translateY(-6px);color:var(--cream)}
+.xp:hover::before{clip-path:circle(150% at 100% 0%)}
+.xp .top{display:flex;justify-content:space-between;align-items:center}
+.xp .n{font-size:13px;letter-spacing:.14em;color:var(--muted);transition:color .4s}
+.xp:hover .n{color:var(--sun)}
+.xp .top .arrow-ic{width:20px;height:20px;transition:transform .5s var(--ease),color .4s}
+.xp:hover .top .arrow-ic{transform:translate(4px,-4px);color:var(--sun)}
+.xp p{margin:auto 0 0;padding-top:28px;font-size:18px;line-height:1.4}
+.xp.wide{grid-column:span 2;background:var(--sun);border-color:transparent}
+.xp.wide p{font-size:clamp(22px,2.2vw,28px);font-weight:400;letter-spacing:-.01em}
+
+/* =====================================================================
+   AGENDA
+   ===================================================================== */
+.agenda{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,90px)}
+.tl{position:relative;padding-left:56px}
+.tl .rail{position:absolute;left:14px;top:8px;bottom:60px;width:2px;background:rgba(43,43,43,.12)}
+.tl .rail i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(var(--p,0))}
+.tl .pendant{position:absolute;left:6px;bottom:0;width:18px;height:60px}
+.stop{position:relative;padding-bottom:52px}
+.stop::before{content:"";position:absolute;left:-49px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid var(--ink);transition:background .5s,transform .5s var(--ease)}
+.stop.in::before{background:var(--sun);transform:scale(1.15)}
+.stop .tag{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.stop h3{margin:14px 0 18px;font-size:clamp(28px,2.8vw,36px);font-weight:600;letter-spacing:-.02em}
+.stop ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.stop li{font-style:italic;font-weight:300;font-size:17.5px;line-height:1.45;display:flex;gap:12px}
+.stop li::before{content:"";flex:none;width:8px;height:8px;margin-top:.55em;border-radius:50%;background:var(--sun);box-shadow:0 0 0 1px rgba(43,43,43,.25)}
+.stop li b{font-weight:600}
+.stop li .sub{display:block;font-size:15.5px;margin-top:4px;color:var(--ink-2)}
+.side{display:grid;gap:18px;align-content:start;position:sticky;top:100px}
+.panel{border-radius:var(--r-lg);padding:30px;background:var(--paper);border:1px solid var(--line)}
+.panel.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.panel h4{margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.panel h4 .arrow-ic{color:var(--sun);width:18px;height:18px}
+.panel p,.panel li{font-weight:300;font-size:16.5px;line-height:1.6;margin:0}
+.panel ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.panel.dark p,.panel.dark li{color:#e9e4c0}
+.panel.note{border-style:dashed;background:transparent}
+
+/* included */
+.incl{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.incl span{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:16px;transition:background .35s,transform .45s var(--ease)}
+.incl span:hover{background:var(--sun);transform:translateY(-3px) rotate(-1.5deg)}
+.incl span i{font-style:normal;font-size:18px}
+.fee{display:flex;flex-wrap:wrap;align-items:center;gap:22px 40px;margin-top:44px;padding:30px 34px;border-radius:var(--r-lg);background:var(--ink);color:var(--cream)}
+.fee .amt{font-size:clamp(40px,4.6vw,60px);font-weight:400;letter-spacing:-.03em;line-height:1}
+.fee .amt small{font-size:.32em;letter-spacing:.06em;color:#cfc8a0;margin-left:8px;text-transform:uppercase}
+.fee p{margin:0;flex:1 1 300px;color:#e9e4c0;font-weight:300;font-size:16.5px;line-height:1.55}
+
+/* =====================================================================
+   MISSION
+   ===================================================================== */
+.mission{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:start}
+.big-quote{margin:0;font-weight:300;font-size:clamp(24px,2.6vw,34px);line-height:1.35;letter-spacing:-.01em}
+.big-quote b{font-weight:600;letter-spacing:.03em}
+.mission .txt{font-weight:300;font-size:18.5px;line-height:1.7;color:var(--ink-2);margin:0}
+.loop{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.loop span{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,242,.6);font-size:15px}
+.loop span .arrow-ic{width:14px;height:14px;color:var(--muted)}
+
+/* =====================================================================
+   PARTNERS
+   ===================================================================== */
+.partners-strip{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.partners-strip .track{display:flex;width:max-content;gap:14px;animation:marq 45s linear infinite;padding:8px 0}
+.partners-strip.rev .track{animation-direction:reverse;animation-duration:52s}
+.partners-strip:hover .track{animation-play-state:paused}
+.pt{display:flex;align-items:center;gap:12px;padding:20px 28px;border-radius:var(--r-md);background:var(--paper);border:1px solid var(--line);font-size:17px;font-weight:500;white-space:nowrap;transition:background .3s,transform .4s var(--ease)}
+.pt:hover{background:var(--sun);transform:translateY(-4px)}
+.pt img{height:40px;width:auto}
+.pt.host{background:var(--ink);color:var(--cream)}
+
+/* =====================================================================
+   VERIFY
+   ===================================================================== */
+.verify-card{position:relative;z-index:2;background:var(--paper);border-radius:34px;border:1px solid var(--line);padding:clamp(22px,3.4vw,44px);box-shadow:0 50px 100px -60px rgba(110,90,0,.55)}
+.v-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px 26px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.v-meta span{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin-bottom:5px}
+.v-meta strong{font-weight:500;font-size:16px}
+.how-verify{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
+.how-verify div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--r-sm);background:var(--cream);font-size:15px;line-height:1.45}
+.how-verify b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--sun);font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.search{position:relative;flex:1 1 320px}
+.search svg{position:absolute;left:20px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted)}
+.search input{width:100%;padding:16px 20px 16px 52px;border-radius:999px;border:1.5px solid rgba(43,43,43,.16);background:#fff;font:inherit;font-size:16px;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 5px rgba(243,210,28,.45)}
+.select{position:relative}
+.select select{appearance:none;-webkit-appearance:none;padding:16px 46px 16px 22px;border-radius:999px;border:1.5px solid rgba(43,43,43,.16);background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .3s,box-shadow .3s}
+.select select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 5px rgba(243,210,28,.45)}
+.select::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);translate:0 -70%;rotate:45deg;pointer-events:none}
+.count{margin-left:auto;font-size:14px;color:var(--muted)}
+.sheet{border:1px solid var(--line);border-radius:var(--r-md);overflow:auto;max-height:78vh;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:880px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #f1ecd3;white-space:nowrap;vertical-align:middle}
+thead th{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--cream);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;user-select:none;transition:color .25s}
+thead th:hover{color:var(--sun)}
+thead th.ns{cursor:default}thead th.ns:hover{color:var(--cream)}
+thead th .ar{font-size:10px;margin-left:6px;color:var(--sun)}
+tbody tr{transition:background .25s}
+tbody tr:nth-child(even){background:#fffcec}
+tbody tr:hover{background:#fff3b0}
+tbody tr.enter{animation:rowIn .55s var(--ease) both;animation-delay:calc(var(--i,0) * 35ms)}
+@keyframes rowIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+td.num{color:var(--muted);text-align:center;width:48px}
+td.cert{font-family:ui-monospace,Consolas,monospace;font-weight:600;letter-spacing:.02em}
+td.name{font-weight:500}
+.ph{width:58px;height:72px;border-radius:10px;object-fit:cover;display:block;background:var(--cream-2);border:1px solid var(--line);cursor:zoom-in;transition:transform .35s var(--ease)}
+img.ph:hover{transform:scale(1.06)}
+.ph.ini{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;color:var(--muted);cursor:default}
+mark{background:var(--sun-2);padding:0 1px;border-radius:3px}
+.badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+.b-ok{background:var(--ok-bg);color:var(--ok)}.b-gold{background:var(--gold-bg);color:var(--gold)}.b-silver{background:var(--silver-bg);color:var(--silver)}
+td.msg{padding:44px;text-align:center;color:var(--muted);white-space:normal}
+td.msg.err{color:#9b2c1c}
+.v-foot{margin:20px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.pending{text-align:center;padding:clamp(44px,6vw,72px) 22px;border:1.5px dashed rgba(43,43,43,.2);border-radius:var(--r-md);background:linear-gradient(180deg,#fffadc,#fff)}
+.pending .pulse{position:relative;width:96px;height:96px;margin:0 auto 24px}
+.pending .pulse i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#f3d21c 0%,rgba(243,210,28,.45) 50%,rgba(243,210,28,0) 70%)}
+.pending .pulse i:nth-child(2){border:1.5px solid rgba(243,210,28,.8);background:none;animation:ripple 2.6s var(--ease) infinite}
+.pending .pulse i:nth-child(3){border:1.5px solid rgba(243,210,28,.8);background:none;animation:ripple 2.6s var(--ease) 1.3s infinite}
+@keyframes ripple{from{transform:scale(.5);opacity:1}to{transform:scale(1.7);opacity:0}}
+.pending h3{margin:0 0 12px;font-weight:400;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em}
+.pending p{margin:6px auto 0;max-width:560px;font-weight:300;font-size:17px;line-height:1.6;color:var(--ink-2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:rgba(30,28,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb figure{margin:0;width:min(340px,100%);background:var(--paper);border-radius:24px;padding:18px;text-align:center;transform:scale(.92) translateY(14px);transition:transform .5s var(--ease)}
+.lb.open figure{transform:none}
+.lb img{width:100%;aspect-ratio:7/9;object-fit:cover;border-radius:14px}
+.lb figcaption{margin-top:14px;font-weight:500;font-size:17px}
+.lb figcaption small{display:block;margin-top:3px;color:var(--muted);font:500 13px ui-monospace,Consolas,monospace}
+.lb .x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--paper);font-size:22px;cursor:pointer}
+
+/* =====================================================================
+   CONTACT + FOOTER
+   ===================================================================== */
+.contact-band{position:relative;border-radius:40px;padding:clamp(40px,6vw,80px);background:var(--ink);color:var(--cream);overflow:hidden;isolation:isolate}
+.contact-band .orb{z-index:-1}
+.contact-band .h2{max-width:14ch}
+.contact-band .lede{color:#e3ddb6}
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.contacts a{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:24px;border-radius:var(--r-md);background:rgba(255,253,242,.07);border:1px solid rgba(255,253,242,.14);text-decoration:none;transition:background .4s,color .4s,transform .5s var(--ease)}
+.contacts a:hover{background:var(--sun);color:var(--ink);transform:translateY(-5px)}
+.contacts span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.contacts strong{font-weight:500;font-size:clamp(16px,1.5vw,19px);word-break:break-word}
+.contacts .arrow-ic{width:20px;height:20px;transition:transform .5s var(--ease)}
+.contacts a:hover .arrow-ic{transform:rotate(45deg)}
+footer{padding:48px 0 56px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;font-size:14px;color:var(--ink-2)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ink);background:var(--sun);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop .arrow-ic{width:18px;height:18px;rotate:-45deg;transition:translate .4s var(--ease)}
+.totop:hover .arrow-ic{translate:0 -3px}
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width:1020px){
+  .expect{grid-template-columns:repeat(2,1fr)}
+  .phases{grid-template-columns:1fr}
+  .phase{min-height:240px}
+  .side{position:static}
+}
+@media (max-width:900px){
+  .hero{padding-top:110px}
+  .hero .wrap,.about .wrap,.agenda,.mission{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .hero{min-height:auto;padding-bottom:40px}
+  .links{position:fixed;inset:62px 0 auto 0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 24px 26px;background:var(--cream);border-bottom:1px solid var(--line);
+         clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease)}
+  nav.top.open .links{clip-path:inset(0 0 0 0)}
+  nav.top.open{background:var(--cream)}
+  nav.top .bar{height:62px}
+  .links a.l{font-size:22px;padding:12px 4px}
+  .links a.l::after{left:4px;right:auto;width:40px}
+  .links li.cta{margin:12px 0 0}
+  .burger{display:block}
+  .how-verify{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .wrap{width:calc(100% - 36px)}
+  .expect{grid-template-columns:1fr}
+  .xp.wide{grid-column:auto}
+  .xp{min-height:160px}
+  .stats{gap:12px}
+  .stat{padding:22px 20px}
+  .cta-row .btn{width:100%;justify-content:space-between}
+  .contact-band{border-radius:30px}
+  .totop{right:16px;bottom:16px;width:48px;height:48px}
+}
+@media (max-width:820px){
+  .verify-card{border-radius:26px}
+  .sheet{border:none;background:none;max-height:none;overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:grid;gap:12px}
+  tbody tr{display:grid;grid-template-columns:78px 1fr;grid-template-areas:"ph cert" "ph name" "ph inst" "ph team" "ph st";column-gap:16px;padding:14px;background:#fff !important;border:1px solid var(--line);border-radius:18px}
+  tbody td{border:none;padding:1px 0;white-space:normal}
+  td.num{display:none}
+  td.phc{grid-area:ph;align-self:start}
+  td.phc .ph{width:78px;height:98px}
+  td.cert{grid-area:cert;font-size:13px;color:var(--muted)}
+  td.name{grid-area:name;font-size:18px}
+  td.inst{grid-area:inst;font-size:14.5px;color:var(--ink-2)}
+  td.team{grid-area:team;font-size:14.5px;color:var(--ink-2)}
+  td.st{grid-area:st;padding-top:8px}
+  td.msg{display:block}
+  .count{margin-left:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .rv,.title .ch{opacity:1 !important;transform:none !important}
+  .rv-mask{clip-path:none !important}
+  .fade-in{opacity:1}
+  html{scroll-behavior:auto}
+}
+@media print{
+  nav.top,.progress,.hero,.marquee,#about,#how,#mission,#partners,#contact,footer,.tools,.how-verify,.orb,.totop,body::after{display:none !important}
+  body{background:#fff}.verify-card{box-shadow:none;border:none}.sheet{max-height:none;overflow:visible}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arw" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<!-- =============================== NAV =============================== -->
+<nav class="top" id="nav">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><i></i>NUDGE <span>A-THON &rsquo;26</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="links" id="links">
+      <li><a class="l" href="#verify">Verify</a></li>
+      <li><a class="l" href="#about">About</a></li>
+      <li><a class="l" href="#mission">Mission</a></li>
+      <li><a class="l" href="#partners">Partners</a></li>
+      <li><a class="l" href="#contact">Contact</a></li>
+      <li class="cta"><a class="btn sm" href="#verify">Verify certificate <span class="bi"><svg class="arrow-ic"><use href="#arw"/></svg></span></a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- =============================== HERO =============================== -->
+<header class="hero" id="top">
+  <div class="orb soft drift-b" data-par=".15" style="width:520px;height:300px;left:28%;top:-170px"></div>
+  <div class="orb soft drift-a" data-par=".3" style="width:320px;height:200px;left:-120px;bottom:40px"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow fade-in" style="animation-delay:.1s">CPDMED &middot; DM, IISc Bengaluru</p>
+      <h1 class="title" aria-label="Nudge A-Thon">
+        <span class="ln"><span data-split="NUDGE"></span><svg class="t-arrow" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M20 80 L78 22"/><path pathLength="1" d="M34 22 H78 V66"/></svg></span>
+        <span class="ln"><span data-split="A-THON" data-delay="5"></span></span>
+      </h1>
+      <p class="fest fade-in" style="animation-delay:.9s">India Behavioural Economics &amp; Sciences Fest &rsquo;26</p>
+      <div class="chips fade-in" style="animation-delay:1.05s">
+        <span class="chip"><span class="dot"></span><b>12 &amp; 13 December 2026</b></span>
+        <span class="chip">IISc, Bengaluru</span>
+        <span class="chip">Certificates issued at TRIBES Conference</span>
+      </div>
+      <div class="cta-row fade-in" style="animation-delay:1.2s">
+        <a class="btn" href="#verify">Verify a certificate <span class="bi"><svg class="arrow-ic"><use href="#arw"/></svg></span></a>
+        <a class="btn light" href="#about">About the event <span class="bi"><svg class="arrow-ic"><use href="#arw"/></svg></span></a>
+      </div>
+    </div>
+    <div class="hero-art fade-in" style="animation-delay:.4s" aria-hidden="true">
+      <div class="orb sun drift-a" data-par="-.08"></div>
+      <div class="orb prism drift-b" data-par=".06"></div>
+      <div class="ring"></div>
+      <div class="iisc"><strong>IISc</strong><span>Indian Institute of Science</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- =============================== VERIFY =============================== -->
+<section class="sec" id="verify" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="orb sun drift-b" data-par=".08" style="width:560px;height:560px;left:-280px;top:6%;opacity:.8"></div>
+  <div class="orb prism drift-a" data-par=".14" style="width:360px;height:360px;right:-120px;bottom:6%"></div>
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kicker rv"><b>01</b> Certificate verification</p>
+        <h2 class="h2 rv" style="--d:1">Is this certificate <em>genuine</em>?</h2>
+      </div>
+      <p class="lede rv" style="--d:2;margin:0;max-width:44ch">The official register of every certificate issued for Nudge-A-Thon &rsquo;26.</p>
+    </div>
+
+    <div class="verify-card rv">
+      <div class="v-meta" id="v-meta"></div>
+      <div class="how-verify" id="how-verify">
+        <div><b>1</b>Search the name or certificate number printed on the certificate.</div>
+        <div><b>2</b>Check that the photo matches the person holding it.</div>
+        <div><b>3</b>Check that the certificate number and name match exactly.</div>
+      </div>
+      <div class="tools" id="tools">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Search name, certificate no., institution or team…" autocomplete="off" aria-label="Search participants"></label>
+        <span class="select"><select id="status" aria-label="Filter by status"><option value="">All statuses</option></select></span>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="sheet" id="sheet">
+        <table>
+          <thead><tr id="head"></tr></thead>
+          <tbody id="body"><tr><td class="msg" colspan="99">Loading participant register…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="v-foot" id="v-foot"></p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== ABOUT =============================== -->
+<section class="sec about" id="about">
+  <div class="orb soft drift-a" data-par=".12" style="width:420px;height:420px;right:-180px;top:10%"></div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="kicker rv"><b>02</b> About the event</p>
+      <h2 class="h2 rv" style="--d:1">A 2-day sprint on <em>real</em> sustainability problems.</h2>
+      <p class="rv" style="--d:2">Nudge-A-Thon, part of the India Behavioural Economics &amp; Sciences Fest &rsquo;26, took participants out of the classroom and into a real-life problem. Teams put behavioural science to work on real sustainability challenges: surveying households, visiting a sewage treatment plant and industry sites, and pitching their nudges to experts at IISc.</p>
+      <p class="rv" style="--d:3">The proposed nudges then move into three months of real-time implementation and evaluation with PEOPL Foundation and industry experts.</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv" style="--d:1"><span class="v"><span data-count="2">0</span><small>days</small></span><span class="k">On campus and in the field at IISc</span></div>
+      <div class="stat hl rv" style="--d:2"><span class="v"><span data-count="3">0</span><small>months</small></span><span class="k">Of real-world testing for the nudges</span></div>
+      <div class="stat rv" style="--d:3"><span class="v"><span data-count="4">0</span><small>per team</small></span><span class="k">Recommended team size</span></div>
+      <div class="stat rv" style="--d:4"><span class="v">10<small>min</small></span><span class="k">To pitch: 7 min proposal + 3 min Q&amp;A</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== JOURNEY =============================== -->
+<section class="sec" id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kicker rv"><b>03</b> What participants did</p>
+        <h2 class="h2 rv" style="--d:1">From field to pitch to <em>real impact</em>.</h2>
+      </div>
+    </div>
+    <div class="phases">
+      <article class="phase rv" style="--d:1"><span class="when">Day 1 &middot; 12 Dec</span><h3>Immerse</h3><p>Field trip and real-time immersion: a 3–4 hour survey, plus STP and industry site visits. Then back to campus to develop the proposal.</p><span class="no">01</span></article>
+      <article class="phase rv" style="--d:2"><span class="when">Day 2 &middot; 13 Dec</span><h3>Pitch</h3><p>Teams presented their proposals to experts at IISc (7 min pitch + 3 min Q&amp;A), followed by the winners&rsquo; announcement.</p><span class="no">02</span></article>
+      <article class="phase rv" style="--d:3"><span class="when">Next 3 months</span><h3>Test</h3><p>Real-time implementation and evaluation by PEOPL Foundation &amp; industrial experts, with participants involved online and offline.</p><span class="no">03</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== MISSION =============================== -->
+<section class="sec" id="mission" style="padding-top:0">
+  <div class="orb sun drift-a" data-par=".12" style="width:520px;height:520px;right:-220px;top:-60px;opacity:.85"></div>
+  <div class="wrap">
+    <p class="kicker rv"><b>04</b> Why it matters</p>
+    <h2 class="h2 rv" style="--d:1"><svg class="arrow-ic" style="margin:0 .14em 0 0"><use href="#arw"/></svg>Our Mission</h2>
+    <div class="mission" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <p class="big-quote rv"><b>CIRCULAR ECONOMY</b>: a regenerative system that transforms discarded items and by-products into valuable resources, ensuring that what would normally be thrown away is captured, processed and fed back into the production cycle for future generations.</p>
+        <div class="loop">
+          <span class="rv" style="--d:1">Capture <svg class="arrow-ic"><use href="#arw"/></svg></span>
+          <span class="rv" style="--d:2">Process <svg class="arrow-ic"><use href="#arw"/></svg></span>
+          <span class="rv" style="--d:3">Reuse <svg class="arrow-ic"><use href="#arw"/></svg></span>
+          <span class="rv" style="--d:4">Regenerate</span>
+        </div>
+      </div>
+      <p class="txt rv" style="--d:2">Our mission is to accelerate the circular economy by bridging the gap between already-existing water technologies and everyday industrial action. We design practical solutions and behavioural nudges that empower factories to adopt, purify and continuously reuse process water. By making sustainable habits effortless, we help businesses and communities maximise resource efficiency, cut freshwater demand and eliminate harmful discharge for a regenerative future.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== PARTNERS =============================== -->
+<section class="sec" id="partners" style="padding-top:0">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="kicker rv"><b>05</b> In collaboration</p>
+        <h2 class="h2 rv" style="--d:1">Built together with</h2>
+      </div>
+      <p class="lede rv" style="--d:2;margin:0;max-width:40ch">Hosted by CPDMED, Department of Design and Manufacturing, IISc.</p>
+    </div>
+  </div>
+  <!-- To show logos: add <img src="logos/name.png" alt=""> inside a .pt tag (in the list in the script at the bottom) -->
+  <div class="partners-strip rv"><div class="track" id="pt1"></div></div>
+  <div class="partners-strip rev rv" style="--d:1;margin-top:12px"><div class="track" id="pt2"></div></div>
+</section>
+
+<!-- =============================== CONTACT =============================== -->
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-band rv">
+      <div class="orb sun drift-a" style="width:520px;height:520px;right:-200px;top:-220px;opacity:.9"></div>
+      <p class="kicker" style="color:#cfc8a0"><b>06</b> Contact us</p>
+      <h2 class="h2">Questions? Talk to the team.</h2>
+      <p class="lede">For questions about a certificate or its verification, reach out directly.</p>
+      <div class="contacts">
+        <a href="tel:+917406366454"><div><span>Call</span><strong>+91 74063 66454</strong></div><svg class="arrow-ic"><use href="#arw"/></svg></a>
+        <a href="tel:+917750932285"><div><span>Call</span><strong>+91 77509 32285</strong></div><svg class="arrow-ic"><use href="#arw"/></svg></a>
+        <a href="mailto:ayush.nudgethon2026@gmail.com"><div><span>Email</span><strong>ayush.nudgethon2026@gmail.com</strong></div><svg class="arrow-ic"><use href="#arw"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Nudge-A-Thon &middot; India Behavioural Economics &amp; Sciences Fest &rsquo;26</span>
+    <span>CPDMED &middot; Department of Design and Manufacturing &middot; Indian Institute of Science, Bengaluru</span>
+  </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Back to top"><svg class="arrow-ic"><use href="#arw"/></svg></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Close">&times;</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
+
+<script>
+/* =====================================================================
+   EDIT THIS BLOCK
+   ===================================================================== */
+const CONFIG = {
+  eventName     : "Nudge-A-Thon '26",
+  eventDates    : "12 – 13 December 2026",
+  venue         : "IISc, Bengaluru",
+  issuedBy      : "CPDMED, DM, IISc Bengaluru",
+  issueDate     : "At TRIBES Conference",        // e.g. "20 December 2026"
+  contactEmail  : "ayush.nudgethon2026@gmail.com",
+
+  dataFile      : "participants.csv",           // Excel → Save As → CSV UTF-8
+  photoFolder   : "photos/",                    // photos named like NAT26-0001.jpg
+  finalListDate : "the TRIBES Conference",      // "Final list will be published after …"
+
+  // Shown in this order. Other CSV columns (e.g. "Slot") are ignored.
+  // Rows with an empty Participant Name (spare on-spot slots) are hidden.
+  columns       : ["Certificate No","Participant Name","Institution","Team","Participation Status"],
+
+  partners      : ["CPDMED · DM, IISc","India Behavioural Economics Network","PEOPL Foundation","Fractal","Impact/Impact",
+                   "Masthishkam Foundation","Amygdala","St. Joseph's College of Commerce","Beyond Nudge"]
+};
+/* ===================================================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ARW = '<svg class="arrow-ic"><use href="#arw"/></svg>';
+
+/* ---------- hero title: letter-by-letter rise ---------- */
+document.querySelectorAll("[data-split]").forEach(el => {
+  const base = +(el.dataset.delay || 0);
+  el.innerHTML = [...el.dataset.split].map((c,i) => `<span class="ch" style="animation-delay:${(base+i)*55+200}ms">${c}</span>`).join("");
+});
+
+/* ---------- marquees ---------- */
+const pts = CONFIG.partners.map((p,i) => `<div class="pt${i===0?' host':''}">${esc(p)}</div>`);
+const half = Math.ceil(pts.length/2);
+const row = a => { const s=a.join(""); return s+s+s; };
+if ($("pt1")) { $("pt1").innerHTML = row(pts.slice(0,half)); $("pt2").innerHTML = row(pts.slice(half)); }
+
+/* ---------- nav ---------- */
+const nav = $("nav"), burger = $("burger");
+burger.onclick = () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", o); };
+$("links").addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+const secs = ["verify","about","how","mission","partners","contact"].map(id => $(id));
+const navLinks = [...document.querySelectorAll(".links a.l")];
+
+/* ---------- scroll-driven bits (one rAF loop) ---------- */
+const orbs = [...document.querySelectorAll("[data-par]")];
+let ticking = false;
+function onScroll(){
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.transform = `scaleX(${h > 0 ? y/h : 0})`;
+  nav.classList.toggle("scrolled", y > 30);
+  $("totop").classList.toggle("show", y > innerHeight * 1.2);
+  if (!reduce) orbs.forEach(o => { const r=o.parentElement.getBoundingClientRect(); o.style.transform = `translate3d(0,${(r.top) * -(+o.dataset.par)}px,0)`; });
+  // active nav link
+  let cur = null; secs.forEach(s => { if (s && s.getBoundingClientRect().top < innerHeight*0.4) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#"+cur));
+  ticking = false;
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+addEventListener("resize", onScroll);
+onScroll();
+$("totop").onclick = () => scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+
+/* ---------- reveal + count-up ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); io.unobserve(e.target);
+  e.target.querySelectorAll("[data-count]").forEach(countUp);
+}), {threshold:.14, rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv,.rv-mask,.stop").forEach(el => io.observe(el));
+function countUp(el){
+  const end = +el.dataset.count; if (reduce) { el.textContent = end; return; }
+  const t0 = performance.now(), dur = 1400;
+  const step = t => { const k = Math.min(1,(t-t0)/dur); el.textContent = Math.round(end * (1 - Math.pow(1-k,3))); if (k<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* =====================================================================
+   CERTIFICATE VERIFICATION
+   ===================================================================== */
+let rows = [], sortCol = null, sortDir = 1, term = "";
+const C = n => CONFIG.columns.indexOf(n);
+
+$("v-meta").innerHTML = [["Event",CONFIG.eventName],["Dates",CONFIG.eventDates],["Venue",CONFIG.venue],["Issued by",CONFIG.issuedBy],["Certificates issued",CONFIG.issueDate]]
+  .map(([k,v]) => `<div><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
+$("v-foot").innerHTML = `If the photo, name or certificate number doesn&rsquo;t match this register, the certificate was not issued for ${esc(CONFIG.eventName)}. Queries: <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>`;
+$("head").innerHTML = `<th class="ns">#</th><th class="ns">Photo</th>` + CONFIG.columns.map((c,i) => `<th data-i="${i}">${esc(c)}<span class="ar"></span></th>`).join("");
+
+function parseCSV(text){
+  text = text.replace(/^﻿/, "");
+  const out=[]; let row=[], f="", q=false;
+  for (let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){ row.push(f); f=""; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=""; if(row.some(x=>x.trim()))out.push(row); row=[]; }
+    else f+=c;
+  }
+  row.push(f); if(row.some(x=>x.trim())) out.push(row);
+  return out;
+}
+const hl = v => { const s=esc(v); if(!term) return s; const t=esc(term).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); return s.replace(new RegExp(t,"gi"),m=>`<mark>${m}</mark>`); };
+const badge = v => { const s=v.toLowerCase(); const c=/winner|first|1st/.test(s)?"b-gold":/runner|second|2nd|third|3rd|merit|special/.test(s)?"b-silver":"b-ok"; return `<span class="badge ${c}">${hl(v)}</span>`; };
+const initials = n => esc(n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(""));
+
+function photoCell(r){
+  const name=r.cols[C("Participant Name")], cert=r.cols[C("Certificate No")];
+  const ini=`<div class="ph ini">${initials(name)}</div>`;
+  if(!r.photo) return ini;
+  return `<img class="ph" loading="lazy" src="${esc(r.photo)}" alt="Photo of ${esc(name)}" data-name="${esc(name)}" data-cert="${esc(cert)}" onerror="this.outerHTML='<div class=&quot;ph ini&quot;>${initials(name)}</div>'">`;
+}
+
+function render(){
+  term=$("q").value.trim(); const t=term.toLowerCase(), st=$("status").value;
+  let list=rows.filter(r=>(!st||r.cols[C("Participation Status")]===st)&&(!t||r.cols.some(v=>v.toLowerCase().includes(t))));
+  if(sortCol!==null) list=list.slice().sort((a,b)=>a.cols[sortCol].localeCompare(b.cols[sortCol],undefined,{numeric:true,sensitivity:"base"})*sortDir);
+  const cls={"Certificate No":"cert","Participant Name":"name","Institution":"inst","Team":"team","Participation Status":"st"};
+  $("body").innerHTML = list.length
+    ? list.map((r,n)=>`<tr class="enter" style="--i:${Math.min(n,14)}"><td class="num">${n+1}</td><td class="phc">${photoCell(r)}</td>`+
+        r.cols.map((v,i)=>{const col=CONFIG.columns[i]; return `<td class="${cls[col]||""}">${col==="Participation Status"?badge(v):hl(v)}</td>`;}).join("")+`</tr>`).join("")
+    : `<tr><td class="msg" colspan="99">No matching record. Check the name or certificate number exactly as printed on the certificate.</td></tr>`;
+  $("count").textContent=`${list.length} of ${rows.length} records`;
+  document.querySelectorAll("thead th[data-i] .ar").forEach((a,i)=>a.textContent=i===sortCol?(sortDir>0?"▲":"▼"):"");
+}
+
+function showPending(){
+  $("tools").remove(); $("how-verify").remove();
+  $("sheet").outerHTML=`<div class="pending"><div class="pulse"><i></i><i></i><i></i></div>
+    <h3>Final list will be published after ${esc(CONFIG.finalListDate)}</h3>
+    <p>The participant register for <b>${esc(CONFIG.eventName)}</b> is being finalised, including on-spot registrations.</p>
+    <p>Please scan the QR code again, or revisit this page later, to verify a certificate.</p></div>`;
+  $("v-foot").innerHTML=`For urgent verification, contact <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a>.`;
+}
+
+function load(text){
+  const data=parseCSV(text);
+  const header=(data.shift()||[]).map(h=>h.trim().toLowerCase());
+  if(!header.length){ showPending(); return; }
+  const idx=CONFIG.columns.map(c=>header.indexOf(c.toLowerCase()));
+  const miss=CONFIG.columns.filter((c,i)=>idx[i]<0);
+  if(miss.length) throw new Error("Missing column(s) in CSV: "+miss.join(", "));
+  const pIdx=header.indexOf("photo");
+  rows=data.map(r=>{
+    const cols=idx.map(i=>(r[i]??"").trim());
+    let p=pIdx>=0?(r[pIdx]??"").trim():"";
+    const cert=cols[C("Certificate No")];
+    if(!p && cert) p=cert+".jpg";                                         // default: photos/<Certificate No>.jpg
+    if(p && !/^(https?:|data:|\/\/)/.test(p) && !p.includes("/")) p=CONFIG.photoFolder+p;
+    return {cols,photo:p};
+  }).filter(r => r.cols[C("Participant Name")]);                          // hide spare slots with no name yet
+  if(!rows.length){ showPending(); return; }
+  const sts=[...new Set(rows.map(r=>r.cols[C("Participation Status")]).filter(Boolean))].sort();
+  $("status").innerHTML+=sts.map(s=>`<option>${esc(s)}</option>`).join("");
+  const pre=new URLSearchParams(location.search).get("q"); if(pre) $("q").value=pre;
+  render();
+  if(pre) $("verify").scrollIntoView();
+}
+
+const DATA = (window.DEMO_CSV !== undefined)
+  ? Promise.resolve(new URLSearchParams(location.search).has("filled") ? window.DEMO_CSV : "")
+  : fetch(CONFIG.dataFile,{cache:"no-store"}).then(r=>{ if(r.status===404) return ""; if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); });
+DATA.then(load).catch(e=>{
+  const local=location.protocol==="file:";
+  $("body").innerHTML=`<tr><td class="msg err" colspan="99">${local
+    ? "This page was opened as a file on your computer, so the browser blocked the participant list. It works once the site is online. To preview offline, open <b>demo.html</b>."
+    : "Could not load the participant register ("+esc(e.message)+"). Check that participants.csv is uploaded next to index.html."}</td></tr>`;
+});
+
+$("q").addEventListener("input",render);
+$("status").addEventListener("change",render);
+$("head").addEventListener("click",e=>{const th=e.target.closest("th[data-i]"); if(!th) return; const i=+th.dataset.i; sortDir=sortCol===i?-sortDir:1; sortCol=i; render();});
+
+/* photo lightbox */
+const lb=$("lb");
+$("body").addEventListener("click",e=>{const im=e.target.closest("img.ph"); if(!im) return;
+  $("lb-img").src=im.src; $("lb-cap").innerHTML=`${esc(im.dataset.name)}<small>${esc(im.dataset.cert)}</small>`; lb.classList.add("open");});
+lb.addEventListener("click",e=>{ if(!e.target.closest("figure")) lb.classList.remove("open"); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ lb.classList.remove("open"); nav.classList.remove("open"); } });
+</script>
+</body>
+</html>
